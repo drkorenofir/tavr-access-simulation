@@ -1,0 +1,444 @@
+.heatBar,
+.heatSwitch,
+.heatScale,
+.heatFoot,
+.heatLive {
+  display: flex;
+  align-items: center;
+}
+.heatBar {
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px var(--pad) 6px;
+  flex-wrap: wrap;
+}
+.heatSwitch {
+  gap: 2px;
+  border: 1px solid #a6d3d83d;
+  background: #04172480;
+  border-radius: 9px;
+  padding: 3px;
+}
+.heatSwitch button {
+  min-height: 30px;
+  padding: 0 12px;
+  color: #c2d7df;
+  line-height: 1.1;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+.heatSwitch button:hover {
+  background: #285869;
+}
+.heatSwitch button[aria-pressed='true'] {
+  color: #072b37;
+  background: #a0f6df;
+}
+#history button[aria-pressed='true'] {
+  background: #355865;
+  color: white;
+}
+.heatScale {
+  font-size: 0.75rem;
+  color: #e4f1fa;
+  font-weight: 700;
+  gap: 9px;
+}
+.heatScale i {
+  width: clamp(80px, 10vw, 175px);
+  height: 10px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #ffffff42;
+  background: linear-gradient(90deg, #387bf7, #18dde8, #3fefa2, #ffe751, #ff8427, #ff2543);
+}
+.heatFoot {
+  margin: 5px var(--pad) 1px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  border-radius: 8px;
+  background: #021a286b;
+  padding: 9px 12px;
+  line-height: 1.4;
+}
+.heatLive {
+  font-size: 0.81rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  gap: 10px;
+}
+#heatPin {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 100%;
+  outline: 1.6px solid white;
+  outline-offset: 2px;
+  margin: 0 3px;
+  background: #387bf7;
+}
+.heatCaveat {
+  font-size: 0.73rem;
+  color: #c0d9e1;
+  font-weight: 550;
+}
+#heatTip {
+  position: absolute;
+  padding: 7px 12px;
+  white-space: pre;
+  max-width: calc(100% - 8px);
+  background: #041d2bf5;
+  border: 1px solid #84adbc;
+  border-radius: 7px;
+  box-shadow: 0 4px 16px #04152138;
+  z-index: 3;
+  pointer-events: none;
+  color: #e1f3ff;
+  font-size: 0.76rem;
+  font-weight: 690;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+#heatTip::first-line {
+  color: var(--mint);
+}
+.loadPanel {
+  margin-top: 15px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1.03fr 1fr 1fr 1.28fr;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.loadPanel > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.loadTitle h2 {
+  font-size: 1.19rem;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.loadPanel h3 {
+  font-size: 0.73rem;
+  letter-spacing: 0.085em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+.loadPanel p {
+  font-size: 0.825rem;
+  line-height: 1.5;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.loadPanel strong {
+  font-size: 0.94rem;
+  color: var(--ink);
+  font-weight: 760;
+}
+.loadPanel button {
+  font-size: 0.81rem;
+  color: var(--teal);
+  margin-top: 3px;
+  min-height: 32px;
+}
+.loadPanel button:disabled {
+  opacity: 0.5;
+}
+.loadPanel button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.loadTitle button {
+  margin-top: 9px;
+  border: 1px solid #bcd5d0;
+  padding: 0 11px;
+  border-radius: 7px;
+}
+.loadTitle .ico {
+  width: 16px;
+}
+td.loadCell {
+  min-width: 93px;
+  text-align: left;
+}
+.heatValue,
+.loadCell button.heatValue {
+  font-size: 0.83rem;
+  line-height: 1.3;
+  font-weight: 750;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px 2px 0;
+}
+.heatValue:before {
+  content: '';
+  width: 17px;
+  height: 12px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #0e345126;
+  background: var(--heat);
+}
+body.zoom .stage {
+  width: min(100%, calc((100dvh - 481px) * var(--ratio)));
+}
+@media (max-width: 1220px) {
+  .heatSwitch button {
+    padding: 0 9px;
+    font-size: 0.74rem;
+  }
+  .heatBar {
+    gap: 7px;
+  }
+  .heatScale {
+    gap: 6px;
+  }
+  .loadPanel {
+    gap: 12px;
+    padding: 16px;
+  }
+  .loadPanel > div + div {
+    padding-left: 13px;
+  }
+  .loadPanel p {
+    font-size: 0.79rem;
+  }
+  .loadPanel strong {
+    font-size: 0.87rem;
+  }
+  .loadTitle h2 {
+    font-size: 1.08rem;
+  }
+}
+@media (min-width: 941px) and (max-width: 1090px), (max-width: 715px) {
+  .heatScale i {
+    width: 75px;
+  }
+  .heatScale {
+    font-size: 0.69rem;
+  }
+  .heatBar {
+    gap: 5px;
+  }
+  .heatSwitch button {
+    font-size: 0.72rem;
+    padding: 0 7px;
+  }
+  .heatLive {
+    font-size: 0.76rem;
+  }
+  .heatCaveat {
+    font-size: 0.695rem;
+  }
+  .heatFoot {
+    justify-content: center;
+    gap: 4px 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .loadPanel {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .loadPanel > div + div {
+    border: none;
+    padding: 0;
+  }
+  .loadPanel > div:nth-child(2n) {
+    padding-left: 15px;
+    border-left: 1px solid var(--line);
+  }
+}
+@media (max-width: 739px) {
+  body.zoom .stage {
+    width: 100%;
+  }
+  .heatScale i {
+    width: 120px;
+  }
+  .heatScale {
+    margin: auto;
+  }
+}
+@media (max-width: 580px) {
+  .heatSwitch button {
+    font-size: 0.72rem;
+    padding: 0 6px;
+    min-height: 29px;
+  }
+  .heatBar {
+    column-gap: 3px;
+    row-gap: 8px;
+    padding-top: 7px;
+  }
+  .heatSwitch {
+    gap: 0;
+    padding: 2px;
+  }
+  .heatScale {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+  .heatScale i {
+    width: 51%;
+    height: 7px;
+  }
+  .heatLive {
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+  .heatFoot {
+    padding: 7px 4px;
+  }
+  .heatCaveat {
+    font-size: 0.66rem;
+  }
+  #heatPin {
+    width: 8px;
+    height: 8px;
+    margin-left: 4px;
+  }
+  .loadPanel {
+    padding: 14px;
+    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .loadTitle,
+  .loadNote {
+    grid-column: 1/-1;
+  }
+  .loadPanel > div:nth-child(2n) {
+    border: none;
+    padding: 0;
+  }
+  .loadPanel > div:nth-child(3) {
+    padding-left: 11px;
+    border-left: 1px solid var(--line);
+  }
+  .loadTitle {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .loadTitle p {
+    margin: 0;
+  }
+  .loadTitle button {
+    grid-area: 1/2/3/3;
+    font-size: 0.71rem;
+    padding: 4px 7px;
+  }
+  .loadPanel strong {
+    font-size: 0.81rem;
+  }
+  .loadPanel p,
+  .loadPanel button {
+    font-size: 0.72rem;
+  }
+  .loadPanel h3 {
+    font-size: 0.65rem;
+    letter-spacing: 0.064em;
+  }
+  .loadNote {
+    border-top: 1px solid var(--line) !important;
+    padding-top: 10px !important;
+  }
+  #heatTip {
+    font-size: 0.66rem;
+  }
+}
+@media (max-width: 395px) {
+  .heatSwitch button {
+    font-size: 0.68rem;
+    padding-inline: 5px;
+  }
+  .heatBar {
+    padding-inline: 8px;
+  }
+  .heatLive {
+    font-size: 0.68rem;
+  }
+  .heatCaveat {
+    font-size: 0.62rem;
+  }
+}
+@media (max-width: 355px) {
+  .heatSwitch button {
+    font-size: 0.63rem;
+    padding-inline: 3px;
+  }
+  .heatLive {
+    font-size: 0.625rem;
+  }
+  .heatCaveat {
+    font-size: 0.6rem;
+  }
+  .loadTitle h2 {
+    font-size: 0.95rem;
+  }
+}
+@media (max-height: 730px) and (orientation: landscape) {
+  body.zoom .metrics,
+  body.zoom .legend,
+  body.zoom #readout,
+  body.zoom .underbar {
+    display: none;
+  }
+  body.zoom .stage {
+    width: min(100%, calc((100dvh - 234px) * var(--ratio)));
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  body.zoom .heatFoot,
+  body.zoom .heatBar {
+    display: none;
+  }
+  body.zoom .stage {
+    width: min(100%, calc((100dvh - 105px) * var(--ratio)));
+  }
+}
+#zoomPeak {
+  font-size: 0.74rem;
+  color: var(--mint);
+  min-height: 22px;
+  padding-inline: 8px;
+  line-height: 1.3;
+  border: 1px solid #7fc6bd7d;
+  border-radius: 5px;
+}
+#zoomPeak:hover,
+#zoomPeak[aria-pressed='true'] {
+  background: #265660;
+}
+@media (max-width: 1090px) {
+  .heatFoot {
+    justify-content: center;
+  }
+  .heatLive {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 8px;
+  }
+  #zoomPeak {
+    font-size: 0.69rem;
+  }
+}
+@media (max-width: 510px) {
+  .heatLive {
+    font-size: 0.66rem;
+    gap: 4px;
+  }
+  .heatFoot {
+    margin-inline: 5px;
+  }
+  #zoomPeak {
+    font-size: 0.635rem;
+    padding-inline: 4px;
+  }
+}
