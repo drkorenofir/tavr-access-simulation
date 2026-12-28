@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="canonical" href="https://www.ofirkoren.com/tavr-access" />
+    <meta name="author" content="Ofir Koren" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.ofirkoren.com/tavr-access" />
+    <meta property="og:title" content="TAVR access simulation | Koren Lab" />
+    <meta
+      property="og:description"
+      content="Explore the path of a guidewire and sheath through a calcified artery. Compare relative contact pressure and wall bending in a 2D teaching model."
+    />
+    <meta property="og:image" content="https://www.ofirkoren.com/img/tavr-wall-heatmap.webp" />
+    <meta property="og:image:width" content="1680" />
+    <meta property="og:image:height" content="882" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="assets/x23-emblem.png" />
+    <meta name="theme-color" content="#021322" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <meta
+      name="description"
+      content="Watch a guidewire cross a curved iliofemoral artery, then see whether the sheath can follow past calcified plaque."
+    />
+    <title>TAVR access simulation and vessel wall heatmap | Ofir Koren, MD</title>
+    <link rel="preload" href="assets/artery.png" as="image" />
+    <link rel="preload" href="assets/mineral.png" as="image" />
+    <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="src/wire.css" />
+    <link rel="stylesheet" href="src/sheath.css" />
+    <script src="src/model.js" defer></script>
+    <script src="src/render.js" defer></script>
+    <script src="src/sheath-model.js" defer></script>
+    <script src="src/sheath-art.js" defer></script>
+    <link rel="stylesheet" href="src/trajectory.css" />
+    <script src="src/trajectory.js" defer></script>
+    <script src="src/atlas.js" defer></script>
+    <link rel="stylesheet" href="src/heat.css" />
+    <script defer src="src/loads.js"></script>
+    <script defer src="src/heat-art.js"></script>
+    <script defer src="src/heat.js"></script>
+    <script src="src/sheath.js" defer></script>
+    <link rel="stylesheet" href="src/koren.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": "TAVR access simulation and vessel wall heatmap",
+        "url": "https://www.ofirkoren.com/tavr-access",
+        "inLanguage": "en",
+        "author": { "@type": "Person", "name": "Ofir Koren", "url": "https://www.ofirkoren.com/about" },
+        "learningResourceType": "Interactive simulation",
+        "description": "A synthetic 2D model of guidewire and sheath passage with relative wall pressure and bending. It cannot predict rupture or guide patient care.",
+        "image": "https://www.ofirkoren.com/img/tavr-wall-heatmap.webp",
+        "citation": {
+          "@type": "ScholarlyArticle",
+          "headline": "Predicting the risk of iliofemoral vascular complication in complex transfemoral-TAVR using new generation transcatheter devices",
+          "url": "https://doi.org/10.3389/fcvm.2023.1167212",
+          "datePublished": "2023",
+          "isPartOf": { "@type": "Periodical", "name": "Frontiers in Cardiovascular Medicine" }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path
+          d="M5 4.7q0-2.2 2.1-1.1l13 7.4q1.7 1 0 2l-13 7.4Q5 21.5 5 19.3Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="5" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.5 7M4 4v6h6" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="i-mark" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 8v5m0 3v.1" stroke-width="2.4" />
+      </symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <a class="byline" href="https://www.ofirkoren.com/" aria-label="Koren Lab home"
+          ><img src="assets/x23-emblem.png" width="36" height="36" alt="" />Koren Lab</a
+        >
+        <nav aria-label="TAVR access">
+          <a href="https://www.ofirkoren.com/publications">Publications</a
+          ><a href="#method" id="showMethod">Methods</a
+          ><a
+            class="paper"
+            href="https://doi.org/10.3389/fcvm.2023.1167212"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Read the study</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <p class="kicker">Transfemoral TAVR &nbsp; / &nbsp; Teaching simulation</p>
+          <h1>Vessel wall <em>heatmap</em></h1>
+        </div>
+        <p class="lead">
+          <span id="subtitle"
+            >Track sheath contact pressure and wall bending across six calcified plaques.</span
+          >
+          <strong>These relative values cannot predict rupture or guide patient care.</strong>
+        </p>
+      </div>
+      <section class="sim" aria-label="Sheath crossing simulation">
+        <div class="cases" role="group" aria-label="Choose a scenario">
+          <button data-case="adjacent" aria-pressed="true"><span>01</span>Adjacent plaques</button>
+          <button data-case="opposed"><span>02</span>Opposing plaques</button>
+          <button data-case="open"><span>03</span>Clear lumen</button>
+          <button data-case="plaque"><span>04</span>Single plaque</button>
+          <button data-case="curves"><span>05</span>Successive bends</button>
+          <button data-case="combined"><span>06</span>Plaque + bends</button>
+          <button data-case="downstream"><span>07</span>Downstream contact</button>
+        </div>
+        <div class="workbench">
+          <figure id="viewer" aria-label="Animated guidewire and introducer sheath">
+            <div class="bar">
+              <div class="steps">
+                <div id="wBadge"><b>1</b> Wire <strong id="wState">Ready</strong></div>
+                <i>→</i>
+                <div id="sBadge"><b>2</b> Sheath <strong id="sState">Waiting</strong></div>
+              </div>
+              <div class="actions">
+                <button
+                  id="magnify"
+                  aria-pressed="false"
+                  title="Track the tip and magnify the final contact"
+                >
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7" />
+                    <path d="m15 15 6 6M10 7v6m-3-3h6" /></svg
+                  ><span>Close-up</span>
+                </button>
+                <button id="labels" aria-label="Labels" title="Show or hide labels" aria-pressed="true">
+                  <svg class="ico" aria-hidden="true"><use href="#i-eye" /></svg>
+                </button>
+                <button
+                  id="expand"
+                  aria-label="Enlarge illustration"
+                  aria-expanded="false"
+                  title="Enlarge illustration"
+                >
+                  <svg class="ico" aria-hidden="true"><use id="sizeIcon" href="#i-expand" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="heatBar">
+              <div class="heatSwitch" role="group" aria-label="Wall heatmap">
+                <button data-map="pressure" aria-pressed="true">Pressure</button
+                ><button data-map="bend" aria-pressed="false">Wall bending</button
+                ><button data-map="off" aria-pressed="false">Off</button>
+              </div>
+              <div class="heatSwitch" id="history" role="group" aria-label="Time window">
+                <button data-hist="1" aria-pressed="true">Peak so far</button
+                ><button data-hist="0" aria-pressed="false">Current</button>
+              </div>
+              <div class="heatScale" id="heatScale"><span>0</span><i></i><span>1 · peak</span></div>
+            </div>
+            <div
+              class="stage"
+              id="stage"
+              role="img"
+              aria-label="Longitudinal iliofemoral artery cutaway"
+            >
+              <canvas id="view" aria-hidden="true"></canvas>
+              <svg id="vector" aria-hidden="true"></svg>
+              <svg id="leaders" aria-hidden="true"></svg>
+              <p id="loading">Rendering the artery…</p>
+              <div id="heatTip" hidden></div>
+            </div>
+            <div class="heatFoot" id="heatFoot">
+              <div class="heatLive">
+                <i id="heatPin" aria-hidden="true"></i
+                ><span id="heatLive">Calculating wall contact…</span
+                ><button
+                  id="zoomPeak"
+                  title="Center the view on the highest displayed response"
+                  aria-pressed="false"
+                  hidden
+                >
+                  Focus peak
+                </button>
+              </div>
+              <div class="heatCaveat">Relative scale per run · Rupture risk unknown</div>
+            </div>
+            <div class="legend">
+              <span><i></i>Wire</span><span><i></i>Sheath</span><span id="mineral"><i></i>Calcium</span>
+              <span id="contactKey"><i></i>Stop</span>
+              <button
+                id="vectors"
+                aria-pressed="true"
+                title="Show or hide projection and reference direction"
+              >
+                <i></i>Projection
+              </button>
+              <span id="keyRef"><i></i>Clear heading</span>
+            </div>
+            <div class="metrics">
+              <div>
+                <small>Plaque shift</small><strong id="shiftOut">—</strong><span>vs. clear path</span>
+              </div>
+              <div>
+                <small>Axis offset</small><strong id="angleNow">—</strong><span>vs. vessel axis</span>
+              </div>
+              <div>
+                <small>Projection</small><strong id="hitOut">—</strong
+                ><span id="hitWhere">Along heading</span>
+              </div>
+              <div>
+                <small>Edge margin</small><strong id="gapNow">—</strong
+                ><span id="nearest">To boundary</span>
+              </div>
+            </div>
+            <div class="playbar">
+              <button id="play" disabled>
+                <svg class="ico" aria-hidden="true"><use id="playIcon" href="#i-play" /></svg
+                ><span id="playText">Play sequence</span>
+              </button>
+              <div class="seek">
+                <input
+                  type="range"
+                  id="scrub"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  value="1000"
+                  aria-label="Wire and sheath timeline"
+                />
+                <div class="markers" id="markers"><i style="left: 49%"></i></div>
+              </div>
+              <button id="speed" aria-label="Playback speed 1 times" title="Change playback speed">
+                1×
+              </button>
+            </div>
+            <div class="underbar">
+              <button id="sheathOnly" disabled>
+                <svg class="ico" aria-hidden="true"><use href="#i-reset" /></svg>Sheath only</button
+              ><span id="pointNow">Sheath rim</span><button id="end">Show result</button>
+            </div>
+            <section class="plots" aria-label="Pointwise analysis">
+              <div class="charthead">
+                <div class="traces" role="group" aria-label="Inspect a device">
+                  <button id="traceWire" aria-pressed="false"><i></i>Wire</button
+                  ><button id="traceSheath" aria-pressed="true"><i></i>Sheath</button>
+                </div>
+                <span class="charthint">Drag across the profile to inspect a point</span>
+                <button id="download" title="Download both point-by-point traces" disabled>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+                  >CSV
+                </button>
+              </div>
+              <div class="graph" id="graph">
+                <div class="names">
+                  <span>Shift <b id="axisScale">±40°</b></span
+                  ><span>Margin <b>0–50% D</b></span>
+                </div>
+                <div
+                  id="lines"
+                  tabindex="0"
+                  role="slider"
+                  aria-label="Inspection point along the vessel"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="50"
+                >
+                  <svg id="profile" aria-hidden="true"></svg>
+                  <div id="ruler"><i></i><b></b></div>
+                </div>
+              </div>
+            </section>
+            <figcaption id="readout" aria-live="polite" aria-atomic="true">
+              <div class="badge">
+                <svg class="ico" aria-hidden="true"><use id="stateIcon" href="#i-mark" /></svg>
+              </div>
+              <div>
+                <h2 id="outcome">Wire and sheath passage</h2>
+                <p id="insight">The blue sheath follows the silver guidewire.</p>
+              </div>
+            </figcaption>
+          </figure>
+          <aside aria-label="Model controls">
+            <div class="panelhead">
+              <h2>Plaque map <small id="source" hidden></small></h2>
+              <button id="reset">
+                <svg class="ico" aria-hidden="true"><use href="#i-reset" /></svg
+                ><span id="resetText">Reset</span>
+              </button>
+            </div>
+            <div class="control split">
+              <h3 id="plaqueLabel">Calcified plaque</h3>
+              <div class="choices" id="bendEdit" role="group" aria-label="Select a bend to edit">
+                <button data-focus="0">Bend 1</button><button data-focus="1">Bend 2</button
+                ><button data-focus="2">Bend 3</button>
+              </div>
+              <div id="plaqueEdit">
+                <div id="picks" role="group" aria-label="Plaque on selected bend"></div>
+                <button id="add">+ Add plaque</button>
+              </div>
+              <div class="choices" role="group" aria-label="Plaque wall">
+                <button data-side="1">Inner wall</button><button data-side="-1">Outer wall</button
+                ><button data-side="0">Remove</button>
+              </div>
+            </div>
+            <fieldset id="plaque">
+              <div>
+                <label for="height">Plaque height <output id="heightOut" for="height"></output></label
+                ><input type="range" id="height" min="20" max="78" value="54" />
+              </div>
+              <div>
+                <label for="position">Location <output id="positionOut" for="position"></output></label
+                ><input type="range" id="position" min="-100" max="100" value="0" />
+              </div>
+              <div>
+                <label for="span">Plaque length <output id="spanOut" for="span"></output></label
+                ><input type="range" id="span" min="53" max="137" value="89" />
+              </div>
+            </fieldset>
+            <p id="warn" role="status" hidden></p>
+            <div class="control split">
+              <label for="diameter"
+                >Sheath diameter <output id="diameterOut" for="diameter"></output
+              ></label>
+              <input type="range" min="25" max="68" step="1" value="46" id="diameter" />
+            </div>
+            <div class="control">
+              <h3>Sheath stiffness</h3>
+              <div class="choices" role="group" aria-label="Sheath stiffness">
+                <button data-stiff="0">Flexible</button><button data-stiff="1">Standard</button
+                ><button data-stiff="2">Firm</button>
+              </div>
+            </div>
+            <div class="control split">
+              <h3>Adjacent bends</h3>
+              <div class="choices" role="group" aria-label="Number of bends">
+                <button data-count="1">1 bend</button><button data-count="2">2 bends</button
+                ><button data-count="3">3 bends</button>
+              </div>
+            </div>
+            <div class="control">
+              <label for="angle">Angle per bend <output id="angleOut" for="angle"></output></label
+              ><input type="range" min="36" max="84" value="76" id="angle" />
+            </div>
+            <p class="fine">
+              <b>D</b> is the original lumen diameter. Sizes and gaps are relative to D. Synthetic 2D
+              geometry only.
+            </p>
+          </aside>
+        </div>
+        <section class="loadPanel" aria-label="Peak wall response">
+          <div class="loadTitle">
+            <h2>Peak wall response</h2>
+            <p id="resolution">Full sheath advance</p>
+            <button id="loadCsv" disabled>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+              >Wall data CSV
+            </button>
+          </div>
+          <div class="loadSite">
+            <h3>Contact pressure</h3>
+            <p id="locPressure">Calculating…</p>
+            <button data-jump="pressure" disabled>View pressure peak</button>
+          </div>
+          <div class="loadSite">
+            <h3>Wall bending</h3>
+            <p id="locBend">Calculating…</p>
+            <button data-jump="bend" disabled>View bending peak</button>
+          </div>
+          <div class="loadNote">
+            <h3>How to read the colors</h3>
+            <p>
+              Blue means zero. Red marks this example’s maximum for the selected measure. Uncolored
+              tissue is outside the sampled area. Hover or tap a wall for both values.
+            </p>
+          </div>
+        </section>
+        <section class="detail" aria-label="Trajectory and wall analysis">
+          <div class="point">
+            <div class="eyebrow" id="station">Current station</div>
+            <h2 id="targetNote">Projected path</h2>
+            <div class="dialbox">
+              <svg
+                viewBox="0 0 260 158"
+                id="dial"
+                aria-label="Device heading, vessel axis and plaque-free direction"
+                role="img"
+              ></svg>
+              <dl>
+                <div>
+                  <dt>Heading</dt>
+                  <dd id="headingNow"></dd>
+                </div>
+                <div>
+                  <dt>Vessel tangent</dt>
+                  <dd id="tangentNow"></dd>
+                </div>
+                <div>
+                  <dt>Plaque-free</dt>
+                  <dd id="refNow"></dd>
+                </div>
+                <div>
+                  <dt>Incidence</dt>
+                  <dd id="incidence"></dd>
+                </div>
+              </dl>
+            </div>
+            <p id="explainRay"></p>
+          </div>
+          <div class="wall">
+            <div class="eyebrow">Local geometry</div>
+            <h2>Wall contact &amp; rupture risk</h2>
+            <dl class="wallstats">
+              <div>
+                <dt>Lumen width</dt>
+                <dd id="widthNow"></dd>
+              </div>
+              <div>
+                <dt>Sheath / gap</dt>
+                <dd id="odNow"></dd>
+              </div>
+              <div>
+                <dt>Nearest surface</dt>
+                <dd id="surfaceNow"></dd>
+              </div>
+            </dl>
+            <p id="wallState"></p>
+            <p class="caution">
+              <b>Rupture risk cannot be estimated.</b> The heatmaps illustrate contact and bending.
+              Identifying where tissue might fail would require local strength, loading and anatomy data
+              plus validation against rupture outcomes.
+            </p>
+          </div>
+        </section>
+        <section class="inventory" aria-label="Plaque analysis">
+          <div>
+            <div class="eyebrow">Lesion comparison</div>
+            <h2 id="plaqueHead">Plaque by plaque</h2>
+          </div>
+          <p>Select a heading change, margin or wall peak to replay that point.</p>
+          <div class="tableframe">
+            <table>
+              <thead>
+                <tr>
+                  <th>Site</th>
+                  <th>Wall</th>
+                  <th>Height</th>
+                  <th>Wire shift</th>
+                  <th>Sheath shift</th>
+                  <th>Min. margin¹</th>
+                  <th>Sheath</th>
+                  <th>Pressure²</th>
+                  <th>Bending²</th>
+                </tr>
+              </thead>
+              <tbody id="lesions"></tbody>
+            </table>
+          </div>
+          <p class="foot">
+            ¹ Minimum edge margin along the part of each plaque reached by the sheath. A dash indicates
+            no sample.<br />² Peak on the exposed surface of each plaque over the full advance. Each
+            column has its own 0–1 scale. The two measures have different units before normalization.
+          </p>
+        </section>
+        <div class="contrast">
+          <div>
+            <h2>Keep the same sheath</h2>
+            <p id="compareNote">Compare the same device with and without plaque.</p>
+          </div>
+          <div class="choices" role="group" aria-label="Compare anatomy with the same device">
+            <button data-view="base" aria-pressed="true">Full path</button
+            ><button data-view="clear">No plaque</button><button data-view="single">Bend 2 alone</button
+            ><button data-view="taller">Taller plaque</button>
+          </div>
+        </div>
+      </section>
+      <article class="related-paper" aria-labelledby="related-title">
+        <div>
+          <p class="kicker">
+            Related research &nbsp; / &nbsp; Frontiers in Cardiovascular Medicine · 2023
+          </p>
+          <h2 id="related-title">
+            <a href="https://doi.org/10.3389/fcvm.2023.1167212"
+              >Predicting the risk of iliofemoral vascular complication in complex transfemoral-TAVR
+              using new generation transcatheter devices</a
+            >
+          </h2>
+          <p>
+            Ofir Koren and colleagues studied CT features associated with iliofemoral complications after
+            transfemoral TAVR. The interactive model uses synthetic vessels. Its heatmaps were developed
+            separately and were not validated in the study.
+          </p>
+          <p><a href="assets/tavr-wall-heatmap.mp4">Watch the 21-second simulation</a></p>
+        </div>
+        <a class="lab-back" href="https://www.ofirkoren.com/publications#tavr-access-study"
+          >View publication</a
+        >
+      </article>
+      <details id="method">
+        <summary>How the wall heatmaps and device simulation work</summary>
+        <div class="method">
+          <div>
+            <h3>Modeling contact pressure</h3>
+            <p>
+              A separate 2D elastic calculation lets the sheath and tapered dilator bend away from the
+              drawn route while a spring pulls them back toward it. Each lumen surface can move against
+              elastic supports. Only compression generates a reaction. Its magnitude per unit reference
+              length represents relative contact pressure for a constant out-of-plane width. No pressure
+              in mmHg or kPa is implied.
+            </p>
+          </div>
+          <div>
+            <h3>Modeling wall bending</h3>
+            <p>
+              The second map shows the magnitude of the second spatial derivative of outward displacement
+              along each wall. A wall can bend beside a contact patch. It has the same support properties
+              behind calcium and elsewhere. The calculation models the shape of plaque without assigning
+              a tissue strength or a failure threshold. The illustration and its gold stop use the
+              original fixed boundaries. Touching a fixed boundary can occur without elastic compression
+              in the separate calculation.
+            </p>
+          </div>
+          <div>
+            <h3>Reading the maps</h3>
+            <p>
+              Current shows the last solved insertion step. Peak so far holds each point’s largest value
+              since entry. The white ring marks the largest displayed value. Selecting a wall value in
+              the plaque table moves the ring to that plaque at its own peak. Focus peak magnifies the
+              wall at that point. D indicates distance from the left edge along the centerline in
+              original diameter units. The colored line follows the lumen. Halos make small patches
+              visible. Unreached surfaces stay uncolored. The two maps scale separately to their full-run
+              maxima. Recalculation resets both scales, so colors cannot measure differences between
+              scenarios.
+            </p>
+          </div>
+        </div>
+        <div class="method">
+          <div>
+            <h3>Calculation settings</h3>
+            <p>
+              Lengths use the original diameter D. The grid spacing is about 0.009 D along the
+              centerline, with insertion steps up to 0.05 D. The dimensionless guide, wall and interface
+              spring weights are 1, 12 and 140. Bending weights use the fourth power of a characteristic
+              length divided by grid spacing, multiplied by the respective spring weight. The lengths are
+              0.24, 0.39 or 0.53 D for the shaft and 0.145 D for the wall. These are illustrative
+              choices.
+            </p>
+          </div>
+          <div>
+            <h3>Limits of the calculation</h3>
+            <p>
+              The solver balances linear springs and bending at each insertion depth. It includes both
+              luminal surfaces and the leading taper. The drawing retains the prescribed trajectory.
+              There is no measured push force, blood pressure, friction, residual stress, 3D wall
+              thickness, material heterogeneity or damage model. A red point cannot identify the site or
+              probability of rupture.
+            </p>
+          </div>
+          <div>
+            <h3>Research context</h3>
+            <p>
+              A
+              <a
+                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8482820/"
+                rel="noopener noreferrer"
+                target="_blank"
+                >bench and finite element study of TAVR delivery</a
+              >
+              illustrates a different approach to device forces. A
+              <a href="https://doi.org/10.1002/cnm.3587" rel="noopener noreferrer" target="_blank"
+                >review of aortic biomechanics</a
+              >
+              discusses stress and local strength. Neither source calibrates or validates these synthetic
+              maps.
+            </p>
+          </div>
+        </div>
+        <div class="method">
+          <div>
+            <h3>Place adjacent plaques</h3>
+            <p>
+              Pick a bend and select a numbered plaque. The blue dashed ray shows the current heading.
+              The lavender line shows the reference direction without plaque. Add up to three per bend.
+              Move each plaque along the curve, switch walls or change its length and height. The model
+              keeps an open channel for the guidewire. Deposits on the same wall combine along their
+              exposed envelope. Opposing deposits narrow the lumen from both sides.
+            </p>
+          </div>
+          <div>
+            <h3>Read the angles</h3>
+            <p>
+              Heading is measured from the horizontal, clockwise positive on the screen. Axis offset is
+              heading minus local vessel tangent. Plaque shift compares heading with the same device on
+              the same vessel after all plaques are removed. The reference describes the planned route
+              even if an obstruction would stop advancement. Values are local, with signs preserved.
+            </p>
+          </div>
+          <div>
+            <h3>Read the projection</h3>
+            <p>
+              The dashed ray extends straight from the wire tip or the tracked sheath section until the
+              first boundary, the edge of the view or two original diameters. Incidence is the acute
+              angle to the surface there. The device can turn before it reaches this point. A gold ring
+              marks the actual simulated stop.
+            </p>
+          </div>
+        </div>
+        <div class="method">
+          <div>
+            <h3>Understand the profile</h3>
+            <p>
+              Each step covers about 0.009 D along the original centerline. The wire trace is recorded
+              before the sheath advances. The sheath trace tracks its rim or, when the taper makes first
+              contact, the contacting section of the dilator. The trace ends where the tracked section
+              stops. The horizontal axis is the fraction of the visible centerline length. Scrubbing to a
+              later point switches to the wire if it reached that point.
+            </p>
+          </div>
+          <div>
+            <h3>Inspect a contact</h3>
+            <p>
+              Edge margin is the smaller gap from the two device edges to the lumen boundary along the
+              local vessel normal at each edge. Free width is the open span across the centerline
+              station. Sheath / gap divides nominal outer diameter by free width. An off-center rim can
+              touch even if the sheath is narrower than the opening.
+            </p>
+          </div>
+          <div>
+            <h3>Interpret the limits</h3>
+            <p>
+              The sheath follows a smoothed route along the wire with a stiffness-dependent turning
+              response. A first intersection stops the fixed-wall model. The drawing omits friction,
+              insertion force, three-dimensional anatomy and vessel straightening. It cannot guide
+              patient care or establish clinical thresholds.
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          The
+          <a href="https://doi.org/10.3389/fcvm.2023.1167212" rel="noopener noreferrer" target="_blank"
+            >iliofemoral access study</a
+          >
+          included rupture as one of several vascular complications. A
+          <a href="https://pubmed.ncbi.nlm.nih.gov/37994240/" target="_blank" rel="noopener noreferrer"
+            >systematic review of CT predictors</a
+          >
+          evaluated vascular access complications. Neither provides pointwise rupture probabilities for
+          these animations.
+        </p>
+      </details>
+      <noscript>Enable JavaScript to play this simulation.</noscript>
+    </main>
+    <footer class="wrap site-footer">
+      <a href="https://www.ofirkoren.com/">Koren Lab</a
+      ><a href="https://www.ofirkoren.com/about">Ofir Koren, MD</a
+      ><a href="https://www.ofirkoren.com/publications">Publications</a
+      ><a href="https://github.com/drkorenofir/tavr-access-simulation">View source on GitHub</a>
+    </footer>
+  </body>
+</html>
